@@ -439,3 +439,23 @@
   .hosp__chips { justify-content: center; }
   .hosp__lead, .hosp__extra { margin-inline: auto; }
 }
+
+/* Foto como no print aprovado: cartão quase de ponta a ponta, foto inteira na proporção dela, sem zoom e sem sombra */
+.hosp__largo { padding-inline: clamp(.75rem, 1.4vw, 1.5rem); }
+.hosp__cartao { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 124rem; margin-inline: auto; }
+.hosp__midia { min-height: 0; aspect-ratio: 3000 / 1557; }
+.hosp__midia::after { content: none; }
+.hosp__foto img { translate: none; object-position: 50% 42%; }
+.hosp__lead, .hosp__extra { max-width: 62ch; }
+.hosp__texto { padding: clamp(1.8rem, 3.4vw, 3.2rem) clamp(1.6rem, 3.6vw, 3.6rem) clamp(4.4rem, 6vw, 5.4rem); gap: .9rem; }
+@keyframes hosp-abre { from { clip-path: inset(6% 6% 6% 6% round 22px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@supports (animation-timeline: view()) { :root.js[data-movimento="completo"] .hosp__foto img { animation: none; } }
+@media (max-width: 860px) { .hosp__cartao { grid-template-columns: minmax(0, 1fr); } .hosp__midia { aspect-ratio: 3000 / 1557; } }
+
+/* Foto preenche a altura do cartão; a proporção natural vem do espaçador. Notebooks: foto em cima, inteira */
+.hosp__midia { aspect-ratio: auto; min-height: 0; }
+.hosp__midia::before { content: ""; display: block; padding-top: 51.9%; }
+.hosp__texto { padding-bottom: clamp(3.8rem, 5vw, 4.6rem); }
+.hosp__ecg { bottom: .3rem; height: clamp(3rem, 5vw, 4.2rem); }
+@media (max-width: 1499px) { .hosp__cartao { grid-template-columns: minmax(0, 1fr); } .hosp__midia::before { padding-top: 41.7%; } .hosp__foto img { object-position: 50% 20%; } .hosp__texto { padding-top: clamp(1.6rem, 3vw, 2.4rem); } }
+@media (max-width: 860px) { .hosp__midia { aspect-ratio: auto; } .hosp__midia::before { padding-top: 51.9%; } .hosp__foto img { object-position: 50% 45%; } }
