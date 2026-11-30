@@ -323,3 +323,63 @@
 
 /* ---------- Artigos v2 ---------- */
 .artigo-card span .ico { margin-right: .35rem; }
+
+/* ===== Rodada 2 (30/11): etiqueta das seções, ecossistema da carreira, passos com rolagem ===== */
+
+/* etiqueta de seção: retângulo de cantos arredondados (não é botão) */
+.marcador { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.2rem; padding: .42rem .9rem .42rem .75rem; border-radius: 10px; border: 1px solid rgb(0 95 48 / .2); background: linear-gradient(180deg, rgb(255 255 255 / .9), rgb(0 95 48 / .05)); color: var(--verde-escuro); font-size: .84rem; font-weight: 600; letter-spacing: .01em; line-height: 1.2; box-shadow: 0 6px 18px -12px rgb(0 66 35 / .35); }
+.marcador::before { content: ''; width: .5rem; height: .5rem; border-radius: 2px; background: var(--verde-vivo); transform: skewX(-12deg); box-shadow: 0 0 0 3px rgb(44 188 89 / .18); }
+.secao--escura .marcador, .galeria .marcador, .fim .marcador { border-color: rgb(255 255 255 / .16); background: rgb(255 255 255 / .06); color: #c9f2d6; box-shadow: none; }
+
+/* ecossistema: as áreas giram devagar em volta do curso, ligadas por linhas com partículas */
+.orb__giro { position: absolute; inset: 0; }
+@keyframes eco-gira { to { rotate: 360deg; } }
+@keyframes eco-contra { to { rotate: -360deg; } }
+:root.js[data-movimento="completo"] .orb__giro { animation: eco-gira 80s linear infinite; }
+:root.js[data-movimento="completo"] .orb__item { animation: eco-contra 80s linear infinite; }
+.orb:hover .orb__giro, .orb:hover .orb__item, .orb:focus-within .orb__giro, .orb:focus-within .orb__item { animation-play-state: paused; }
+.orb__raios span { width: calc(var(--raio) * var(--f, 1)); opacity: .45; background: linear-gradient(90deg, rgb(0 95 48 / .05), rgb(0 95 48 / .35)); }
+.orb__raios span.ativo { opacity: 1; background: linear-gradient(90deg, rgb(44 188 89 / .2), var(--verde-vivo)); height: 2.5px; }
+.orb__raios span::after { content: ''; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--verde-vivo); box-shadow: 0 0 10px 2px rgb(44 188 89 / .6); opacity: 0; }
+@keyframes eco-particula { 0% { translate: 0 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { translate: calc(var(--raio) * var(--f, 1)) 0; opacity: 0; } }
+:root.js[data-movimento="completo"] .orb__raios span::after { animation: eco-particula 3.2s cubic-bezier(.4, 0, .6, 1) infinite; animation-delay: calc(var(--i, 0) * .45s); }
+.orb__centro::before, .orb__centro::after { content: ''; position: absolute; inset: -6%; border-radius: inherit; border: 2px solid rgb(44 188 89 / .45); opacity: 0; pointer-events: none; }
+@keyframes eco-pulso { 0% { transform: scale(.92); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+:root.js[data-movimento="completo"] .orb__centro::before { animation: eco-pulso 3s cubic-bezier(.2, .8, .2, 1) infinite; }
+:root.js[data-movimento="completo"] .orb__centro::after { animation: eco-pulso 3s cubic-bezier(.2, .8, .2, 1) 1.5s infinite; }
+.orb__centro { z-index: 2; }
+@keyframes eco-flutua { 50% { translate: 0 -5px; } }
+:root.js[data-movimento="completo"] .orb__lista li:nth-child(odd) .orb__item { animation: eco-contra 80s linear infinite, eco-flutua 4s ease-in-out infinite; }
+:root.js[data-movimento="completo"] .orb__lista li:nth-child(even) .orb__item { animation: eco-contra 80s linear infinite, eco-flutua 5s ease-in-out .8s infinite; }
+@media (prefers-reduced-motion: reduce) { :root.js .orb__giro, :root.js .orb__item, :root.js .orb__raios span::after { animation-duration: 160s, 8s; } }
+@media (max-width: 900px) { :root.js .orb__giro, :root.js .orb__item { animation: none !important; } .orb__giro { position: static; } }
+
+/* passos da inscrição: a linha se preenche com a rolagem e cada passo acende */
+.passos2 { --p: 1; }
+.passos2__linha { position: absolute; left: 2rem; right: 2rem; top: calc(1.75rem - 1px); height: 3px; border-radius: 3px; overflow: hidden; pointer-events: none; }
+.passos2__linha span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--verde), var(--verde-vivo)); transform-origin: left; transform: scaleX(var(--p)); }
+.passo2__ico { transition: background-color .45s, color .45s, border-color .45s, scale .45s cubic-bezier(.3, 1.4, .5, 1), box-shadow .45s; }
+.passo2__ico b { transition: scale .45s cubic-bezier(.3, 1.4, .5, 1); }
+.passo2.aceso .passo2__ico, :root:not(.js) .passo2__ico { background: var(--verde-vivo); border-color: var(--verde-vivo); color: var(--tinta); scale: 1.08; box-shadow: 0 0 0 8px rgb(44 188 89 / .16); }
+.passo2.aceso .passo2__ico b { background: var(--mata); color: var(--verde-vivo); scale: 1.1; }
+.passo2 strong, .passo2 p { transition: opacity .45s, translate .45s cubic-bezier(.2, .8, .2, 1); }
+:root.js[data-movimento="completo"] .passo2:not(.aceso) strong, :root.js[data-movimento="completo"] .passo2:not(.aceso) p { opacity: .45; }
+@media (max-width: 900px) { .passos2__linha { display: none; } }
+
+/* cards das modalidades entram de lados opostos com a rolagem */
+@keyframes cam-esq { from { translate: -60px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes cam-dir { from { translate: 60px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@supports (animation-timeline: view()) {
+  @media (min-width: 901px) {
+    :root.js[data-movimento="completo"] .caminhos2 .cam:first-child { animation: cam-esq linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+    :root.js[data-movimento="completo"] .caminhos2 .cam:last-child { animation: cam-dir linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+  }
+}
+
+/* palavra do fundo do herói: corre devagar da esquerda para a direita, mais visível */
+.hv__palavra { left: 0; right: auto; bottom: 9%; overflow: visible; -webkit-text-stroke: 1.5px rgb(255 255 255 / .2); color: rgb(255 255 255 / .025); }
+.hv__palavra span { display: inline-block; white-space: nowrap; }
+@keyframes palavra-corre { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+:root.js[data-movimento="completo"] .hv__palavra span { animation: palavra-corre 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) { :root.js[data-movimento="completo"] .hv__palavra span { animation-duration: 140s; } }
+@media (max-width: 900px) { .hv__palavra { bottom: auto; top: 22svh; } }

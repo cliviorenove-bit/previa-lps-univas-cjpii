@@ -124,7 +124,7 @@
         const r = t.getBoundingClientRect();
         const p = calmo() ? 1 : Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (r.height + vh * 0.25)));
         t.style.setProperty('--p', p.toFixed(3));
-        const itens = t.querySelectorAll('.traj__item');
+        const itens = t.querySelectorAll('[data-etapa]');
         itens.forEach((li, i) => li.classList.toggle('aceso', p >= (i + 0.35) / itens.length));
       });
     };
