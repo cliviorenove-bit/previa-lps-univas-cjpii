@@ -384,3 +384,6 @@
 @media (prefers-reduced-motion: reduce) { :root.js[data-movimento="completo"] .hv__palavra span { animation-duration: 140s; } }
 @media (max-width: 900px) { .hv__palavra { bottom: auto; top: 22svh; } }
 .ficha__cidade { display: block; margin-top: .15rem; font-weight: 400; font-size: .86rem; color: rgb(255 255 255 / .72); }
+
+/* O curso: texto de apoio menor que o parágrafo de abertura */
+.sob__texto p:not(.sob__lead) { font-size: .92rem; line-height: 1.65; max-width: 52ch; }

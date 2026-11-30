@@ -268,3 +268,6 @@
 :root.js[data-movimento="completo"] .orb__raios span::after { animation: eco-particula 3.2s cubic-bezier(.4, 0, .6, 1) infinite; animation-delay: calc(var(--i, 0) * .45s); }
 .orb__centro { z-index: 2; }
 @media (max-width: 900px) { :root.js .orb__giro, :root.js .orb__item { animation: none !important; } .orb__giro { position: static; } }
+
+/* O curso: texto de apoio menor que o parágrafo de abertura */
+.sob__texto p:not(.sob__lead) { font-size: .92rem; line-height: 1.65; max-width: 52ch; }
