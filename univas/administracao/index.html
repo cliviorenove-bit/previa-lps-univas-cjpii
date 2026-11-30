@@ -20,8 +20,8 @@
 <link rel="preload" href="../assets/fontes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fontes/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('movimento')}catch(e){}var q=new URLSearchParams(location.search).get('movimento');d.dataset.movimento=(q==='calmo'||q==='completo')?q:(s==='calmo'?'calmo':'completo');d.classList.add('js')})();</script>
-<link rel="stylesheet" href="../assets/css/tema.css?v=mx3pi88b">
-<link rel="stylesheet" href="../assets/css/secoes-v2.css?v=mx3pi88b">
+<link rel="stylesheet" href="../assets/css/tema.css?v=mx3povk2">
+<link rel="stylesheet" href="../assets/css/secoes-v2.css?v=mx3povk2">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollegeOrUniversity","@id":"https://www.univas.edu.br/#univas","name":"Universidade do Vale do Sapucaí","alternateName":"Univás","url":"https://www.univas.edu.br/","logo":"https://www.univas.edu.br/img/2018/univas_green.svg","telephone":"0800 039 0010","email":"vestibular@univas.edu.br","sameAs":["https://www.instagram.com/univas.br/","https://www.facebook.com/univas.br","https://www.linkedin.com/school/univasbr","https://www.youtube.com/@TVFUVS"],"address":{"@type":"PostalAddress","streetAddress":"Av. Cel. Alfredo Custódio de Paula, 320","addressLocality":"Pouso Alegre","addressRegion":"MG","postalCode":"37553-068","addressCountry":"BR"},"parentOrganization":{"@type":"Organization","name":"Fundação de Ensino Superior do Vale do Sapucaí (FUVS)"}},{"@type":"Course","@id":"https://curso.univas.edu.br/administracao#curso","name":"Administração — Bacharelado","description":"Graduação em Administração na Univás: 4 anos, noturno, 3.000 horas, NAF, eventos e estágio. Inscrições até 29/01 com prova on-line ou nota do Enem.","url":"https://curso.univas.edu.br/administracao","educationalCredentialAwarded":"Bacharelado","provider":{"@id":"https://www.univas.edu.br/#univas"},"inLanguage":"pt-BR","hasCourseInstance":{"@type":"CourseInstance","courseMode":"onsite","location":"Unidade Fátima, Av. Pref. Tuany Toledo, 470, Pouso Alegre/MG","courseWorkload":"PT3000H"},"offers":{"@type":"Offer","category":"Vestibular","url":"https://univas.inscricao.crmeducacional.com/login/27011","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo dura o curso de Administração na Univás?","acceptedAnswer":{"@type":"Answer","text":"Quatro anos, em 8 períodos, com 3.000 horas. É um bacharelado presencial, à noite, na Unidade Fátima, em Pouso Alegre."}},{"@type":"Question","name":"Como faço para entrar em 2027?","acceptedAnswer":{"@type":"Answer","text":"Você escolhe entre a prova on-line (20 questões e uma redação) e a nota do Enem de 2018 a 2025, com média de 450 pontos ou mais e sem zero na redação. As inscrições vão até 29 de janeiro e a taxa é de R$ 20."}},{"@type":"Question","name":"Qual é o horário das aulas?","acceptedAnswer":{"@type":"Answer","text":"Noturno, das 18h45 às 22h20. O edital prevê que pode haver aulas aos sábados e até 30% da carga em formato semipresencial."}},{"@type":"Question","name":"Que prática o curso tem?","acceptedAnswer":{"@type":"Answer","text":"Projeto integrador, eventos como o Open Innovation e o Seminário de Gestão, atendimento no NAF, 300 horas de extensão e estágio de 212 horas a partir do 5º período."}},{"@type":"Question","name":"Quem são os professores?","acceptedAnswer":{"@type":"Answer","text":"São 12 professores de 8 áreas de formação, entre doutores, mestres e especialistas. A coordenação é da professora doutora Rosilene de Lima Machado Silva."}},{"@type":"Question","name":"Quanto custa e tem bolsa?","acceptedAnswer":{"@type":"Answer","text":"Os valores de 2027 estão na portaria de mensalidades da Univás, com 15% de desconto para quem paga até o dia 5. Há ProUni, bolsas de assistência social (BEAS) e programas de desconto. A Central de Atendimento tira dúvidas pelo WhatsApp (35) 98846-5819."}},{"@type":"Question","name":"Quem pode se inscrever?","acceptedAnswer":{"@type":"Answer","text":"Quem já concluiu o ensino médio ou está cursando o 3º ano. Dá para concorrer pelas duas modalidades, com inscrições separadas."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vestibular Univás","item":"https://www.univas.edu.br/vestibular/"},{"@type":"ListItem","position":2,"name":"Administração","item":"https://curso.univas.edu.br/administracao"}]}]}</script>
 </head>
@@ -216,7 +216,107 @@
   </div>
 </section>
 
-
+<section class="secao prod" aria-labelledby="prod-titulo">
+  <div class="prod__grade-fundo" aria-hidden="true"></div>
+  <div class="container">
+    <div class="prod__cabeca">
+      <div class="cabeca">
+        <p class="marcador">Pesquisa e produção</p>
+        <h2 id="prod-titulo" data-revela="titulo"><span>Produção do corpo docente nos últimos 5 anos</span></h2>
+        <p>Quem ensina na Univás também pesquisa, publica e leva a universidade a eventos dentro e fora do país.</p>
+      </div>
+      <div class="prod__filtros" role="group" aria-label="Filtrar a produção por tipo" data-filtros><button type="button" data-filtro="todos" aria-pressed="true">Tudo</button><button type="button" data-filtro="publicacoes" aria-pressed="false">Publicações</button><button type="button" data-filtro="pesquisa" aria-pressed="false">Pesquisa e inovação</button><button type="button" data-filtro="eventos" aria-pressed="false">Eventos</button><button type="button" data-filtro="orientacao" aria-pressed="false">Extensão e orientação</button></div>
+    </div>
+    <ul class="prod__lista" data-prod><li class="pnum" data-cat="publicacoes" data-luz style="--k:0;--c:0;--peso:0.200">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2" /> <path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="42">42</span></strong>
+      <span class="pnum__rot">Livros publicados</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="publicacoes" data-luz style="--k:1;--c:1;--peso:0.181">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2" /> <path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="38">38</span></strong>
+      <span class="pnum__rot">Capítulos de livros</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="publicacoes" data-luz style="--k:2;--c:2;--peso:0.229">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="48">48</span></strong>
+      <span class="pnum__rot">Resumos expandidos em anais de eventos</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="publicacoes" data-luz style="--k:3;--c:3;--peso:0.110">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /> <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /> <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="23">23</span></strong>
+      <span class="pnum__rot">Resumos simples em anais de eventos</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="pesquisa" data-luz style="--k:4;--c:0;--peso:0.038">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="8">8</span></strong>
+      <span class="pnum__rot">Patentes</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="pesquisa" data-luz style="--k:5;--c:1;--peso:0.181">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="38">38</span></strong>
+      <span class="pnum__rot">Programas de computador</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="pesquisa" data-luz style="--k:6;--c:2;--peso:0.281">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="59">59</span></strong>
+      <span class="pnum__rot">Projetos de pesquisa</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="pesquisa" data-luz style="--k:7;--c:3;--peso:0.133">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="28">28</span></strong>
+      <span class="pnum__rot">Prêmios</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum pnum--largo" data-cat="eventos" data-luz style="--k:8;--c:0;--peso:0.500">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="105">105</span></strong>
+      <span class="pnum__rot">Apresentações de trabalhos</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum pnum--largo" data-cat="eventos" data-luz style="--k:9;--c:1;--peso:1.000">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="210">210</span></strong>
+      <span class="pnum__rot">Participações em eventos</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="eventos" data-luz style="--k:10;--c:2;--peso:0.305">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="64">64</span></strong>
+      <span class="pnum__rot">Organizações de eventos</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="orientacao" data-luz style="--k:11;--c:3;--peso:0.095">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="20">20</span></strong>
+      <span class="pnum__rot">Projetos de extensão</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="orientacao" data-luz style="--k:12;--c:0;--peso:0.138">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="29">29</span></strong>
+      <span class="pnum__rot">Orientações de iniciação científica</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li>
+<li class="pnum" data-cat="orientacao" data-luz style="--k:13;--c:1;--peso:0.129">
+      <span class="pnum__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg></span>
+      <strong class="pnum__valor"><span data-conta="27">27</span></strong>
+      <span class="pnum__rot">Orientações na pós-graduação</span>
+      <span class="pnum__barra" aria-hidden="true"></span>
+    </li></ul>
+    <div class="prod__pesquisa" data-revela>
+      <span class="prod__pesquisa-ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg></span>
+      <div><h3>Iniciação científica e produção acadêmica</h3><p>Participação em iniciação científica, grupos de pesquisa e projetos acadêmicos ao longo da graduação. As áreas acompanham as especialidades dos docentes, com incentivo à produção científica e à participação em eventos locais, nacionais e internacionais.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="secao car" id="carreira" aria-labelledby="carreira-titulo">
   <div class="container car__grade">
@@ -423,6 +523,6 @@
   <a class="botao botao--contorno" href="https://univas.inscricao.crmeducacional.com/login/27010" data-inscricao="nota-enem">Nota do Enem</a>
 </div>
 <button type="button" class="volta-topo" data-volta-topo aria-label="Voltar ao topo da página" title="Voltar ao topo" inert><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
-<script src="../assets/js/movimento.js?v=mx3pi88b" defer></script>
+<script src="../assets/js/movimento.js?v=mx3povk2" defer></script>
 </body>
 </html>

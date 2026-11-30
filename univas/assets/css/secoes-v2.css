@@ -559,7 +559,7 @@
 .hosp__foto { position: absolute; inset: 0; overflow: clip; }
 .hosp__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px); transition: translate .6s cubic-bezier(.2, .8, .2, 1); }
 .hosp__midia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--h-fundo)), linear-gradient(0deg, rgb(0 0 0 / .35), transparent 40%); pointer-events: none; }
-.hosp__selo { position: absolute; z-index: 2; left: 1.2rem; bottom: 1.2rem; display: inline-flex; align-items: center; gap: .6rem; padding: .55rem 1rem .55rem .8rem; border-radius: 999px; background: rgb(0 0 0 / .45); border: 1px solid rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .86rem; font-weight: 600; color: var(--branco); }
+.hosp__selo { position: absolute; z-index: 4; left: 1.2rem; top: 1.2rem; display: inline-flex; align-items: center; gap: .6rem; padding: .55rem 1rem .55rem .8rem; border-radius: 999px; background: rgb(0 0 0 / .45); border: 1px solid rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .86rem; font-weight: 600; color: var(--branco); }
 .hosp__vivo { position: relative; width: .6rem; height: .6rem; border-radius: 50%; background: var(--h-viva); }
 .hosp__vivo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--h-viva); }
 @keyframes hosp-vivo { from { scale: 1; opacity: .7; } to { scale: 3.2; opacity: 0; } }
