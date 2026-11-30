@@ -247,7 +247,7 @@
 .secao--escura .marcador, .secao--teal .marcador, .fim .marcador { border-color: rgb(255 255 255 / .16); background: rgb(255 255 255 / .06); color: var(--limao); box-shadow: none; }
 .secao--escura .marcador::before, .secao--teal .marcador::before { background: var(--limao); }
 
-.heroi__palavra { bottom: 12%; -webkit-text-stroke: 1.5px rgb(217 255 0 / .2); color: rgb(217 255 0 / .025); }
+.heroi__palavra { bottom: 12%; -webkit-text-stroke: 1.2px rgb(217 255 0 / .09); color: transparent; }
 .heroi__palavra span { display: inline-block; white-space: nowrap; }
 @keyframes palavra-corre { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 :root.js[data-movimento="completo"] .heroi__palavra span { animation: palavra-corre 70s linear infinite; }
