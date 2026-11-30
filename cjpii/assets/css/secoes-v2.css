@@ -271,3 +271,31 @@
 
 /* O curso: texto de apoio menor que o parágrafo de abertura */
 .sob__texto p:not(.sob__lead) { font-size: .92rem; line-height: 1.65; max-width: 52ch; }
+
+/* ===== Números institucionais em destaque ===== */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes inum-giro { to { --giro: 360deg; } }
+.inst__lista--v2 { gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inum { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; padding: 1.2rem 1.2rem 1.1rem; border-radius: 18px; overflow: clip; isolation: isolate; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+.inum::before { content: ""; position: absolute; inset: -40%; z-index: -2; background: conic-gradient(from var(--giro, 0deg), rgb(255 255 255 / .06) 0 72%, var(--inum-luz, rgb(217 255 0 / .6)) 86%, rgb(255 255 255 / .06) 100%); }
+.inum::after { content: ""; position: absolute; inset: 1.5px; z-index: -1; border-radius: 17px; background: var(--inum-fundo, #03261d); }
+.inum:hover { translate: 0 -4px; }
+:root.js[data-movimento="completo"] .inum::before { animation: inum-giro 5s linear infinite; animation-delay: calc(var(--i, 0) * -1.2s); }
+.inum__ico { grid-row: span 3; align-self: start; width: 3rem; height: 3.5rem; display: grid; place-items: center; background: var(--limao); color: var(--noite); -webkit-mask: var(--escudo) center / contain no-repeat; mask: var(--escudo) center / contain no-repeat; }
+.inum__ico .ico { width: 1.35rem; height: 1.35rem; margin-top: -.3rem; }
+.inst__lista--v2 .inum strong { font-size: clamp(1.9rem, 1.2rem + 1.9vw, 2.6rem); }
+.inum__rot { grid-column: 2; display: block; color: rgb(255 255 255 / .8); font-size: .92rem; margin-top: .3rem; line-height: 1.35; }
+.inum__estrelas { grid-column: 2; display: flex; gap: .15rem; margin-top: .25rem; }
+.inum__estrelas .ico { width: 1rem; height: 1rem; color: #ffd24a; fill: #ffd24a; }
+.inum__estrelas > span { display: inline-flex; transition: opacity .3s, scale .45s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(.5s + var(--k) * .15s); }
+:root.js[data-movimento="completo"] .inum:not(.visto) .inum__estrelas > span { opacity: 0; scale: .3; }
+
+/* números institucionais no celular: ícone em cima, nada alarga a seção */
+@media (max-width: 600px) {
+  .inst__lista--v2 { gap: .7rem; }
+  .inum { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem .9rem .95rem; }
+  .inum__ico { grid-row: auto; margin-bottom: .65rem; width: 2.5rem; height: 2.5rem; }
+  .inum__rot, .inum__estrelas { grid-column: 1; }
+  .inst__lista--v2 .inum strong { font-size: 1.6rem; }
+  .inum__rot { font-size: .84rem; }
+}

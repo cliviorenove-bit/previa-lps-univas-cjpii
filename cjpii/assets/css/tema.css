@@ -371,3 +371,14 @@ strong { font-weight: 600; }
 @media (min-width: 900px) { :root.js[data-movimento="completo"] .modulo[data-revela] { opacity: 1; translate: none; } }
 
 @media print { .topo, .barra-cta { display: none; } }
+
+/* Rodapé com a coluna Blog (artigos da página) */
+.rodape__grade { grid-template-columns: 1.15fr 1fr .95fr 1.3fr .85fr; }
+.rodape h2 a { text-decoration: none; color: inherit; }
+.rodape h2 a:hover { color: var(--limao); }
+.rodape__artigo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: .9rem; line-height: 1.4; }
+.rodape__todos { font-weight: 600; color: var(--limao); }
+.rodape__todos:hover { color: var(--branco); }
+@media (max-width: 1100px) { .rodape__grade { grid-template-columns: 1.2fr 1fr 1fr; } }
+@media (max-width: 860px) { .rodape__grade { grid-template-columns: 1fr 1fr; } .rodape__blog { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .rodape__grade { grid-template-columns: 1fr; } }
