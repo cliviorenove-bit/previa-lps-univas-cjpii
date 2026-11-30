@@ -671,3 +671,19 @@
 .hosp__ecg { bottom: .3rem; height: clamp(3rem, 5vw, 4.2rem); }
 @media (max-width: 1499px) { .hosp__cartao { grid-template-columns: minmax(0, 1fr); } .hosp__midia::before { padding-top: 41.7%; } .hosp__foto img { object-position: 50% 20%; } .hosp__texto { padding-top: clamp(1.6rem, 3vw, 2.4rem); } }
 @media (max-width: 860px) { .hosp__midia { aspect-ratio: auto; } .hosp__midia::before { padding-top: 51.9%; } .hosp__foto img { object-position: 50% 45%; } }
+
+/* ===== "O curso": destaque no texto, colagem livre (pedido de 30/11) ===== */
+.sob__destaque { position: relative; display: flex; align-items: center; gap: 1rem; margin-top: 1.6rem; padding: 1rem 1.2rem 1rem 1rem; border-radius: 18px; background: var(--d-fundo); border: 1px solid var(--linha); overflow: clip; isolation: isolate; max-width: 34rem; transition: border-color .35s, translate .35s cubic-bezier(.2, .8, .2, 1); }
+.sob__destaque::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(240px circle at var(--sx, 20%) var(--sy, 50%), var(--d-luz), transparent 70%); opacity: 0; transition: opacity .3s; }
+.sob__destaque::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--d-barra); transform-origin: top; transition: scale .8s cubic-bezier(.2, .8, .2, 1) .2s; }
+.sob__destaque:hover { border-color: var(--d-borda); translate: 0 -3px; }
+.sob__destaque:hover::before { opacity: 1; }
+.sob__destaque p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--suave); }
+.sob__destaque strong { display: block; margin-bottom: .15rem; font-size: 1rem; color: var(--tinta); }
+.sob__destaque-ico { width: 3rem; height: 3rem; flex: none; display: grid; place-items: center; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) .25s; }
+.sob__destaque-ico .ico { width: 1.35rem; height: 1.35rem; }
+:root.js[data-movimento="completo"] .sob__destaque:not(.visto)::after { scale: 1 0; }
+:root.js[data-movimento="completo"] .sob__destaque:not(.visto) .sob__destaque-ico { transform: scale(.4) rotate(-20deg); }
+@media (max-width: 760px) { .sob__destaque { margin-inline: auto; text-align: left; } }
+.sob__destaque { --d-fundo: var(--papel); --d-luz: rgb(44 188 89 / .16); --d-barra: linear-gradient(180deg, var(--verde), var(--verde-vivo)); --d-borda: rgb(0 95 48 / .35); }
+.sob__destaque-ico { border-radius: 14px; background: var(--verde); color: var(--verde-vivo); box-shadow: 0 0 0 5px rgb(44 188 89 / .14); }
