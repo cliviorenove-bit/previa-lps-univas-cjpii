@@ -88,6 +88,108 @@
     trilho.addEventListener('focusin', (e) => e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
   });
 
+  /* 8. Camadas que seguem o ponteiro (herói, colagem, foto 3D, chamada final). Só mouse e modo completo. */
+  const finoPonteiro = matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('[data-ponteiro]').forEach((el) => {
+    let raf = 0;
+    const definir = (x, y) => { el.style.setProperty('--px', x.toFixed(3)); el.style.setProperty('--py', y.toFixed(3)); };
+    el.addEventListener('pointermove', (e) => {
+      if (!finoPonteiro.matches || calmo()) return;
+      const r = el.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => definir(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y))));
+    });
+    el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); definir(0, 0); });
+  });
+
+  /* 9. Luz que segue o ponteiro nos cartões */
+  document.querySelectorAll('[data-luz]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--sx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--sy', `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* 10. Trajetória: a linha se preenche com a rolagem e as etapas acendem */
+  const trajs = [...document.querySelectorAll('[data-traj]')];
+  if (trajs.length) {
+    let pendente = false;
+    const atualizarTraj = () => {
+      pendente = false;
+      const vh = innerHeight;
+      trajs.forEach((t) => {
+        const r = t.getBoundingClientRect();
+        const p = calmo() ? 1 : Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (r.height + vh * 0.25)));
+        t.style.setProperty('--p', p.toFixed(3));
+        const itens = t.querySelectorAll('.traj__item');
+        itens.forEach((li, i) => li.classList.toggle('aceso', p >= (i + 0.35) / itens.length));
+      });
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizarTraj); } }, { passive: true });
+    addEventListener('resize', atualizarTraj);
+    atualizarTraj();
+  }
+
+  /* 11. Órbita de áreas da carreira */
+  document.querySelectorAll('[data-orbita]').forEach((orb) => {
+    const titulo = orb.querySelector('[data-orbita-titulo]');
+    const sub = orb.querySelector('[data-orbita-sub]');
+    const ico = orb.querySelector('[data-orbita-ico]');
+    const modelos = orb.querySelector('[data-orbita-icones]');
+    const original = { t: titulo.textContent, s: sub.textContent, i: ico.innerHTML };
+    const iconeDe = (nome) => modelos?.content.querySelector(`[data-nome="${nome}"]`)?.innerHTML || '';
+    const raios = orb.querySelectorAll('[data-raio]');
+    const botoes = orb.querySelectorAll('.orb__item');
+    const ativar = (b) => {
+      botoes.forEach((x) => x.classList.toggle('ativo', x === b));
+      raios.forEach((r) => r.classList.toggle('ativo', b && r.dataset.raio === b.dataset.i));
+      if (b) { titulo.textContent = b.dataset.area; sub.textContent = 'Uma das áreas de atuação'; ico.innerHTML = iconeDe(b.dataset.ico) || original.i; }
+      else { titulo.textContent = original.t; sub.textContent = original.s; ico.innerHTML = original.i; }
+    };
+    botoes.forEach((b) => {
+      b.addEventListener('pointerenter', () => ativar(b));
+      b.addEventListener('focus', () => ativar(b));
+      b.addEventListener('click', () => ativar(b));
+    });
+    orb.addEventListener('pointerleave', () => ativar(null));
+    orb.addEventListener('focusout', (e) => { if (!orb.contains(e.relatedTarget)) ativar(null); });
+  });
+
+  /* 12. Contagem regressiva até o fim das inscrições */
+  document.querySelectorAll('[data-contagem]').forEach((el) => {
+    const alvo = new Date(el.dataset.contagem).getTime();
+    const campos = { d: el.querySelector('[data-c="d"]'), h: el.querySelector('[data-c="h"]'), m: el.querySelector('[data-c="m"]'), s: el.querySelector('[data-c="s"]') };
+    const dois = (n) => String(n).padStart(2, '0');
+    const tique = () => {
+      let falta = Math.max(0, alvo - Date.now());
+      const d = Math.floor(falta / 864e5); falta -= d * 864e5;
+      const h = Math.floor(falta / 36e5); falta -= h * 36e5;
+      const m = Math.floor(falta / 6e4); falta -= m * 6e4;
+      const s = Math.floor(falta / 1e3);
+      campos.d.textContent = d; campos.h.textContent = dois(h); campos.m.textContent = dois(m); campos.s.textContent = dois(s);
+    };
+    tique();
+    setInterval(tique, 1000);
+  });
+
+  /* 13. Seletor "qual caminho é o seu?" */
+  document.querySelectorAll('[data-seletor]').forEach((sel) => {
+    const secao = sel.closest('section');
+    const cams = secao.querySelectorAll('[data-caminho]');
+    sel.querySelectorAll('[data-escolha]').forEach((b) => b.addEventListener('click', () => {
+      sel.querySelectorAll('[data-escolha]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cams.forEach((c) => {
+        const escolhido = c.dataset.caminho === b.dataset.escolha;
+        c.classList.toggle('destacado', escolhido);
+        c.classList.toggle('apagado', !escolhido);
+        c.classList.toggle('indicado', escolhido);
+      });
+    }));
+  });
+
   /* 7. Ano no rodapé */
   document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();

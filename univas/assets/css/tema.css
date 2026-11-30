@@ -246,7 +246,7 @@ strong { font-weight: 700; }
 .inst__foto img { width: 100%; height: 100%; object-fit: cover; }
 .inst__lista { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
 .inst__lista strong { display: block; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem); letter-spacing: -.035em; line-height: 1.05; color: var(--verde-vivo); }
-.inst__lista span { display: block; color: rgb(255 255 255 / .8); font-size: .98rem; margin-top: .3rem; }
+.inst__lista li > span { display: block; color: rgb(255 255 255 / .8); font-size: .98rem; margin-top: .3rem; }
 @media (max-width: 860px) { .inst { grid-template-columns: 1fr; } .inst__foto { order: -1; } }
 
 /* ---------- Depoimentos ---------- */
