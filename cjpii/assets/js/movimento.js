@@ -190,6 +190,35 @@
     }));
   });
 
+  /* 14. Botão "voltar ao topo": aparece quando o rodapé chega à tela */
+  const volta = document.querySelector('[data-volta-topo]');
+  const rodape = document.querySelector('.rodape');
+  if (volta && rodape) {
+    new IntersectionObserver(([it]) => {
+      volta.classList.toggle('volta-topo--ativa', it.isIntersecting);
+      volta.toggleAttribute('inert', !it.isIntersecting);
+    }, { rootMargin: '0px 0px 120px 0px' }).observe(rodape);
+    volta.addEventListener('click', () => {
+      scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' });
+      document.querySelector('.marca')?.focus({ preventScroll: true });
+    });
+  }
+
+  /* 15. Filtro da produção docente: destaca um tipo e apaga os outros */
+  document.querySelectorAll('[data-filtros]').forEach((grupo) => {
+    const secao = grupo.closest('section');
+    const itens = secao.querySelectorAll('[data-prod] [data-cat]');
+    grupo.querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
+      const cat = b.dataset.filtro;
+      grupo.querySelectorAll('[data-filtro]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      itens.forEach((it) => {
+        const dentro = cat === 'todos' || it.dataset.cat === cat;
+        it.classList.toggle('apagado', !dentro);
+        it.classList.toggle('realce', dentro && cat !== 'todos');
+      });
+    }));
+  });
+
   /* 7. Ano no rodapé */
   document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();

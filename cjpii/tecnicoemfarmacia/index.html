@@ -20,8 +20,8 @@
 <link rel="preload" href="../assets/fontes/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fontes/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('movimento')}catch(e){}var q=new URLSearchParams(location.search).get('movimento');d.dataset.movimento=(q==='calmo'||q==='completo')?q:(s==='calmo'?'calmo':'completo');d.classList.add('js')})();</script>
-<link rel="stylesheet" href="../assets/css/tema.css?v=mx3odo30">
-<link rel="stylesheet" href="../assets/css/secoes-v2.css?v=mx3odo30">
+<link rel="stylesheet" href="../assets/css/tema.css?v=mx3pi88b">
+<link rel="stylesheet" href="../assets/css/secoes-v2.css?v=mx3pi88b">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.cjpii.edu.br/#cjpii","name":"Colégio Técnico João Paulo II","alternateName":"CJPII","url":"https://www.cjpii.edu.br/","telephone":"(35) 3449-2131","email":"colegio@cjpii.edu.br","address":{"@type":"PostalAddress","streetAddress":"Av. Pref. Tuany Toledo, 470","addressLocality":"Pouso Alegre","addressRegion":"MG","postalCode":"37554-210","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-22.21986,"longitude":-45.91591},"openingHours":"Mo-Fr 14:00-22:00","parentOrganization":{"@type":"Organization","name":"Fundação de Ensino Superior do Vale do Sapucaí (FUVS)"}},{"@type":"Course","@id":"https://www.cjpii.edu.br/tecnicoemfarmacia#curso","name":"Técnico em Farmácia","description":"Técnico em Farmácia no CJPII: 2 anos, aulas à noite, 4 eixos e 500 h de estágio em hospitais, farmácias e indústrias. Inscrições até 25 de janeiro.","url":"https://www.cjpii.edu.br/tecnicoemfarmacia","educationalCredentialAwarded":"Técnico em Farmácia","provider":{"@id":"https://www.cjpii.edu.br/#cjpii"},"inLanguage":"pt-BR","hasCourseInstance":{"@type":"CourseInstance","courseMode":"onsite","courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","byDay":["Monday","Tuesday","Wednesday","Thursday","Friday"],"startTime":"18:45","endTime":"22:15"},"courseWorkload":"PT1800H","location":"Av. Pref. Tuany Toledo, 470, Pouso Alegre/MG"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo dura o curso Técnico em Farmácia?","acceptedAnswer":{"@type":"Answer","text":"São 24 meses, em 4 módulos semestrais, com 1.800 horas de formação, das quais 500 horas são de estágio obrigatório."}},{"@type":"Question","name":"Qual é o horário das aulas?","acceptedAnswer":{"@type":"Answer","text":"De segunda a sexta, das 18h45 às 22h15. O curso é presencial, em Pouso Alegre."}},{"@type":"Question","name":"Onde é feito o estágio?","acceptedAnswer":{"@type":"Answer","text":"Em hospitais, farmácias e indústrias parceiras, com supervisão, para você conhecer cada ambiente da profissão."}},{"@type":"Question","name":"Quais áreas o curso cobre?","acceptedAnswer":{"@type":"Answer","text":"Quatro eixos: Farmácia Hospitalar, Dispensação Farmacêutica, Análises Clínicas e Indústria Farmacêutica."}},{"@type":"Question","name":"Onde posso trabalhar depois?","acceptedAnswer":{"@type":"Answer","text":"Em farmácias, drogarias, hospitais, laboratórios, indústrias farmacêuticas e distribuidoras."}},{"@type":"Question","name":"Até quando posso me inscrever?","acceptedAnswer":{"@type":"Answer","text":"Até 25 de janeiro de 2027, pelo portal do processo seletivo. São 45 vagas."}},{"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"Valores, condições e documentos de matrícula são informados pela secretaria, pelo WhatsApp (35) 98853-9519 ou pelo (35) 3449-2131, de segunda a sexta, das 14h às 22h."}}]}]}</script>
 </head>
@@ -157,6 +157,8 @@
     </ul>
   </div>
 </section>
+
+
 
 <section class="secao secao--escura" id="formacao" aria-labelledby="formacao-titulo">
   <div class="container">
@@ -316,15 +318,34 @@
   </div>
 </section>
 
-<section class="secao secao--branca" aria-labelledby="artigos-titulo">
+<section class="secao leits" aria-labelledby="artigos-titulo">
+  <span class="leits__fundo" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M16 13h2" /> <path d="M16 9h2" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> <path d="M6 13h2" /> <path d="M6 9h2" /> </svg></span>
   <div class="container">
-    <div class="cabeca" style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;max-width:none">
-      <div style="max-width:46rem"><p class="marcador">Para decidir com calma</p><h2 id="artigos-titulo" data-revela="titulo"><span>Leituras sobre a profissão</span></h2></div>
-      <a class="link-forte" href="artigos/">Ver todos os artigos</a>
+    <div class="leits__cabeca">
+      <div class="cabeca">
+        <p class="marcador">Para decidir com calma</p>
+        <h2 id="artigos-titulo" data-revela="titulo"><span>Leituras sobre a profissão</span></h2>
+      </div>
+      <a class="leits__todos" href="artigos/"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg> Ver todos os artigos</a>
     </div>
-    <ul class="artigos"><li data-revela style="--i:0"><a class="artigo-card" href="artigos/o-que-faz-um-tecnico-em-farmacia/"><span><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg>Profissão</span><h3>O que faz um técnico em farmácia no dia a dia</h3><p>Veja o que o técnico em farmácia faz na drogaria, no hospital, no laboratório e na indústria, e por que sempre trabalha sob um farmacêutico responsável.</p></a></li>
-<li data-revela style="--i:1"><a class="artigo-card" href="artigos/atribuicoes-do-tecnico-em-farmacia/"><span><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg>Profissão</span><h3>O que o técnico em farmácia pode e não pode fazer</h3><p>Entenda o que cabe ao técnico em farmácia, o que é privativo do farmacêutico e onde conferir as normas vigentes antes de assumir qualquer função.</p></a></li>
-<li data-revela style="--i:2"><a class="artigo-card" href="artigos/crf-para-tecnico-em-farmacia/"><span><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg>Profissão</span><h3>Técnico em farmácia precisa de registro no CRF?</h3><p>Entenda como funciona o registro do técnico em farmácia no Conselho Regional de Farmácia, quando pedir e onde conferir documentos e regras no CRF-MG.</p></a></li></ul>
+    <ul class="leits__lista"><li data-revela style="--i:0"><a class="leit" href="artigos/o-que-faz-um-tecnico-em-farmacia/" data-luz>
+      <span class="leit__topo"><span class="leit__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span><span class="leit__cat">Profissão</span></span>
+      <h3>O que faz um técnico em farmácia no dia a dia</h3>
+      <p>Veja o que o técnico em farmácia faz na drogaria, no hospital, no laboratório e na indústria, e por que sempre trabalha sob um farmacêutico responsável.</p>
+      <span class="leit__pe"><span class="leit__tempo"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg> 5 min de leitura</span><span class="leit__seta" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></span>
+    </a></li>
+<li data-revela style="--i:1"><a class="leit" href="artigos/atribuicoes-do-tecnico-em-farmacia/" data-luz>
+      <span class="leit__topo"><span class="leit__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span><span class="leit__cat">Profissão</span></span>
+      <h3>O que o técnico em farmácia pode e não pode fazer</h3>
+      <p>Entenda o que cabe ao técnico em farmácia, o que é privativo do farmacêutico e onde conferir as normas vigentes antes de assumir qualquer função.</p>
+      <span class="leit__pe"><span class="leit__tempo"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg> 5 min de leitura</span><span class="leit__seta" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></span>
+    </a></li>
+<li data-revela style="--i:2"><a class="leit" href="artigos/crf-para-tecnico-em-farmacia/" data-luz>
+      <span class="leit__topo"><span class="leit__ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /> <path d="m8.5 8.5 7 7" /> </svg></span><span class="leit__cat">Profissão</span></span>
+      <h3>Técnico em farmácia precisa de registro no CRF?</h3>
+      <p>Entenda como funciona o registro do técnico em farmácia no Conselho Regional de Farmácia, quando pedir e onde conferir documentos e regras no CRF-MG.</p>
+      <span class="leit__pe"><span class="leit__tempo"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg> 5 min de leitura</span><span class="leit__seta" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></span>
+    </a></li></ul>
   </div>
 </section>
 
@@ -364,7 +385,7 @@
       </div>
       <div class="rodape__blog">
         <h2><a href="artigos/">Blog</a></h2>
-        <ul><li><a class="rodape__artigo" href="artigos/o-que-faz-um-tecnico-em-farmacia/">O que faz um técnico em farmácia no dia a dia</a></li><li><a class="rodape__artigo" href="artigos/atribuicoes-do-tecnico-em-farmacia/">O que o técnico em farmácia pode e não pode fazer</a></li><li><a class="rodape__artigo" href="artigos/crf-para-tecnico-em-farmacia/">Técnico em farmácia precisa de registro no CRF?</a></li><li><a class="rodape__todos" href="artigos/">Todos os 50 artigos sobre Técnico em Farmácia</a></li></ul>
+        <ul><li><a class="rodape__artigo" href="artigos/o-que-faz-um-tecnico-em-farmacia/">O que faz um técnico em farmácia no dia a dia</a></li><li><a class="rodape__artigo" href="artigos/atribuicoes-do-tecnico-em-farmacia/">O que o técnico em farmácia pode e não pode fazer</a></li><li><a class="rodape__artigo" href="artigos/crf-para-tecnico-em-farmacia/">Técnico em farmácia precisa de registro no CRF?</a></li><li><a class="rodape__todos" href="artigos/">Todos os artigos sobre Técnico em Farmácia</a></li></ul>
       </div>
       <div>
         <h2>Mantenedora</h2>
@@ -380,6 +401,7 @@
 <div class="barra-cta" inert>
   <a class="botao" href="https://univas.inscricao.crmeducacional.com/login/27015" data-inscricao="portal">Inscreva-se agora</a>
 </div>
-<script src="../assets/js/movimento.js?v=mx3odo30" defer></script>
+<button type="button" class="volta-topo" data-volta-topo aria-label="Voltar ao topo da página" title="Voltar ao topo" inert><svg aria-hidden="true" focusable="false" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+<script src="../assets/js/movimento.js?v=mx3pi88b" defer></script>
 </body>
 </html>
